@@ -1,14 +1,13 @@
-const API_URL = "http://localhost:7018";
+const API_URL = "https://localhost:7018";
 //Services/api.js
 //Será responsavel por todas as chamadas de sua API
-
 
 async function api(path, options = {}) {
   const token = localStorage.getItem("token");
 
   const res = await fetch(`${API_URL}${path}`, {
     ...options,
-    headers: {
+    headers: {  
       "Content-Type": "application/json",
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers || {}),
